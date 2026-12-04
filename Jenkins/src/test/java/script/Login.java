@@ -2,6 +2,7 @@ package script;
 
 import java.io.IOException;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
@@ -14,17 +15,26 @@ public class Login {
 public void readData() throws IOException {
 	
 	
-	
-	WebDriver driver=null;
 	String Browser=System.getProperty("browser");
+	String Url=System.getProperty("url");
+	String UN=System.getProperty("username");
+	String PWD=System.getProperty("password");
+	System.out.println(Browser);
+	System.out.println(Url);
+	System.out.println(UN);
+	System.out.println(PWD);
+	WebDriver driver=null;
+
 	if(Browser.equalsIgnoreCase("chrome")) {
 		driver=new ChromeDriver();
 	}
-	driver.get(System.getProperty("url"));
+	driver.get(Url);
+	driver.findElement(By.name("user_name")).sendKeys(UN);
+		driver.findElement(By.name("user_password")).sendKeys(PWD);
+		driver.findElement(By.id("submitButton")).click();
+		driver.quit();
 	
 	
-	String URL=flib.getDataFromPropertiesFile("url");
-	String USERNAME=flib.getDataFromPropertiesFile("username");
-	String PASSWORD=flib.getDataFromPropertiesFile("password");
+	
 }
 }
